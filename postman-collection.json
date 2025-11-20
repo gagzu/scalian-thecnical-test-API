@@ -1,0 +1,206 @@
+{
+	"info": {
+		"name": "Digital Platform API - Candidates",
+		"description": "Colección de Postman para probar el endpoint de carga de candidatos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/health",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["health"]
+				},
+				"description": "Verifica que el servidor está funcionando correctamente"
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Candidate - Success (Senior)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "name",
+							"value": "Juan",
+							"type": "text",
+							"description": "Nombre del candidato"
+						},
+						{
+							"key": "surname",
+							"value": "Pérez",
+							"type": "text",
+							"description": "Apellido del candidato"
+						},
+						{
+							"key": "file",
+							"type": "file",
+							"src": "example-candidate.xlsx",
+							"description": "Archivo Excel con los datos del candidato"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/candidates/upload",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "candidates", "upload"]
+				},
+				"description": "Sube un candidato senior con 5 años de experiencia y disponibilidad"
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Candidate - Success (Junior)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "name",
+							"value": "Ana",
+							"type": "text"
+						},
+						{
+							"key": "surname",
+							"value": "García",
+							"type": "text"
+						},
+						{
+							"key": "file",
+							"type": "file",
+							"src": "example-candidate.xlsx",
+							"description": "Modificar el Excel para tener: Seniority=junior, Years=1, Availability=false"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/candidates/upload",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "candidates", "upload"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Candidate - Error: Missing Name",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "surname",
+							"value": "Pérez",
+							"type": "text"
+						},
+						{
+							"key": "file",
+							"type": "file",
+							"src": "example-candidate.xlsx"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/candidates/upload",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "candidates", "upload"]
+				},
+				"description": "Debería retornar error 400: El nombre es obligatorio"
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Candidate - Error: Missing File",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "name",
+							"value": "Carlos",
+							"type": "text"
+						},
+						{
+							"key": "surname",
+							"value": "López",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/candidates/upload",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "candidates", "upload"]
+				},
+				"description": "Debería retornar error 400: Debe proporcionar un archivo Excel"
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Candidate - Error: Invalid File Type",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "name",
+							"value": "María",
+							"type": "text"
+						},
+						{
+							"key": "surname",
+							"value": "Rodríguez",
+							"type": "text"
+						},
+						{
+							"key": "file",
+							"type": "file",
+							"src": "document.pdf",
+							"description": "Usar un archivo PDF en lugar de Excel"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/candidates/upload",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "candidates", "upload"]
+				},
+				"description": "Debería retornar error 400: El archivo debe ser un Excel válido"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
